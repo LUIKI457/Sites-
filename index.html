@@ -202,46 +202,66 @@ code,pre,.player-id,.hero-bottomline,.hero-kicker,.hero-stamp,.pill,small.kicker
 .hero-kicker{letter-spacing:2px}
 @media(max-width:650px){.hero{min-height:230px;padding:17px 15px}.hero-player{max-width:100%}.hero-player h2{font-size:27px}.hero-stamp{right:12px;bottom:12px}.hero:after{right:18px;top:25px}}
 
-/* WINGMAN DRAWN MOTION PASS */
+/* WINGMAN REWARD CHEST CINEMATIC */
 .hero{position:relative;overflow:hidden}
-.hero-doodle{position:absolute;right:18px;top:44px;width:clamp(105px,22vw,170px);height:auto;opacity:.8;overflow:visible;transform:rotate(7deg);pointer-events:none}
-.doodle-line{fill:none;stroke:#e9a23b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:360;stroke-dashoffset:360;animation:drawInk 1.8s cubic-bezier(.2,.7,.2,1) forwards,inkFloat 4s ease-in-out 1.8s infinite}
-.d2{stroke:#6ba69a;stroke-width:2.8;animation-delay:.25s,2.05s}.d3{stroke:#d9b77c;stroke-width:2;animation-delay:.5s,2.3s}.d4{stroke:#b85a3c;stroke-width:3;animation-delay:.7s,2.5s}
-@keyframes drawInk{to{stroke-dashoffset:0}}
-@keyframes inkFloat{50%{transform:translateY(-5px) rotate(-3deg)}}
-.hero-stamp{animation:stampIn .65s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes stampIn{from{opacity:0;transform:translateY(12px) rotate(-12deg) scale(.7)}to{opacity:1;transform:translateY(0) rotate(-4deg) scale(1)}}
-.task-mission{animation:cardIn .48s both;transform-origin:50% 90%}
-.task-mission:nth-child(3n+2){animation-delay:.08s}.task-mission:nth-child(3n){animation-delay:.16s}
-@keyframes cardIn{from{opacity:0;transform:translateY(12px) rotate(.7deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
-.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.card:active{transform:translateY(2px) rotate(-.25deg);box-shadow:2px 2px 0 #080d12}
-button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-button:active{transform:translateY(2px) scale(.98);filter:brightness(1.15)}
-.hero .bar i{position:relative;overflow:hidden}
-.hero .bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#fff8 50%,transparent 80%);transform:translateX(-120%);animation:xpSweep 3.4s ease-in-out infinite}
-@keyframes xpSweep{60%,100%{transform:translateX(120%)}}
-.reward-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#090d12eF;backdrop-filter:blur(9px)}
+.hero-stamp{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stampIn{from{opacity:0;transform:translateY(9px) rotate(-12deg) scale(.75)}to{opacity:1;transform:translateY(0) rotate(-4deg) scale(1)}}
+.reward-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;padding:18px;background:#080711}
 .reward-overlay.hidden{display:none}
-.reward-card{position:relative;width:min(100%,360px);padding:30px 22px 24px;text-align:center;background:linear-gradient(145deg,#29343a,#151e24);border:2px solid #e9a23b;box-shadow:8px 8px 0 #713e2d,0 25px 80px #000b;clip-path:polygon(0 0,94% 0,100% 7%,100% 100%,6% 100%,0 93%);animation:rewardPop .65s cubic-bezier(.18,1.4,.4,1) both}
-@keyframes rewardPop{from{opacity:0;transform:translateY(28px) scale(.72) rotate(-4deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-.reward-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#e8dcc3;font-size:25px;padding:2px 8px}
-.reward-burst{width:130px;height:108px;fill:none;stroke:#e9a23b;stroke-width:2.5;stroke-linejoin:round;animation:burstSpin 14s linear infinite}
-.reward-burst circle{fill:#e9a23b22;stroke:#6ba69a;stroke-width:3;stroke-dasharray:5 4}
-@keyframes burstSpin{to{transform:rotate(360deg)}}
-.reward-kicker{display:block;color:#6ba69a;letter-spacing:3px;font-size:10px;font-weight:900}
-.reward-card h2{margin:9px 0;color:#f1e4ce;font-size:23px;letter-spacing:1px}
-.reward-card>strong{display:block;color:#e9a23b;font-size:38px;font-weight:1000;text-shadow:3px 3px #713e2d;animation:xpPop .5s .25s both}
-@keyframes xpPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
-.reward-card p{color:#b9b6a9;font-size:13px}
-.reward-card>button:last-child{margin-top:8px;min-width:150px}
-@media(max-width:650px){.hero-doodle{right:8px;top:66px;width:112px;opacity:.58}.hero-player{max-width:82%}.hero-xp-label,.hero .bar{max-width:82%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.reward-backdrop{position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 48%,#553a89 0%,#211a42 34%,#0b0b18 72%);animation:backdropPulse 2.5s ease-in-out infinite alternate}
+@keyframes backdropPulse{to{transform:scale(1.12);filter:hue-rotate(16deg) brightness(1.22)}}
+.reward-rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffe47a22 0deg 5deg,transparent 5deg 15deg);opacity:0;transform:scale(.2);transition:opacity .6s,transform 1.5s cubic-bezier(.15,.8,.2,1)}
+.reward-overlay.is-opening .reward-rays,.reward-overlay.is-revealed .reward-rays{opacity:1;transform:scale(1);animation:raysSpin 28s linear infinite}
+@keyframes raysSpin{to{rotate:360deg}}
+.reward-scene{position:relative;z-index:2;width:min(100%,430px);min-height:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.reward-close{position:absolute;right:2px;top:2px;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#17142d;color:white;font-size:27px;z-index:5}
+.reward-caption{font-size:10px;letter-spacing:2.2px;font-weight:900;color:#e8d9ff;text-shadow:0 2px 10px #a78bfa;margin:14px 0 0;opacity:0;transform:translateY(12px)}
+.reward-caption span{color:#ffe17a;padding:0 5px}
+.is-opening .reward-caption,.is-revealed .reward-caption{animation:captionIn .5s .15s forwards}
+@keyframes captionIn{to{opacity:1;transform:translateY(0)}}
+.chest-stage{position:relative;width:min(100%,350px);height:300px;display:grid;place-items:center;margin-top:4px}
+.chest-aura{position:absolute;width:210px;height:150px;border-radius:50%;background:#ffdc67;filter:blur(34px);opacity:0;transform:scale(.2)}
+.is-opening .chest-aura{animation:auraCharge 1.5s .3s forwards}
+@keyframes auraCharge{0%{opacity:0;transform:scale(.2)}65%{opacity:.85;transform:scale(1.5)}100%{opacity:.68;transform:scale(1.25)}}
+.reward-chest{position:relative;z-index:2;width:270px;max-width:86%;overflow:visible;filter:drop-shadow(0 20px 18px #0009);transform:translateY(28px) scale(.82);opacity:0}
+.is-opening .reward-chest{animation:chestLand .65s .1s cubic-bezier(.18,1.5,.35,1) forwards,chestRumble .12s  .85s 5}
+@keyframes chestLand{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes chestRumble{0%,100%{translate:0 0}25%{translate:-3px 1px}75%{translate:3px -1px}}
+.chest-lid{transform-box:view-box;transform-origin:50% 91px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.is-revealed .chest-lid{transform:rotate(-42deg) translateY(-5px)}
+.chest-light{opacity:0;transform-origin:130px 100px;transform:scaleY(.15)}
+.is-revealed .chest-light{animation:lightBlast .8s .05s both}
+@keyframes lightBlast{0%{opacity:0;transform:scaleY(.15)}45%{opacity:1;transform:scaleY(1.7)}100%{opacity:.75;transform:scaleY(1.2)}}
+.chest-stars{opacity:0}
+.is-revealed .chest-stars{animation:starFlash .7s .25s both}
+@keyframes starFlash{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+.chest-floor{position:absolute;bottom:34px;width:200px;height:24px;border-radius:50%;background:#0009;filter:blur(9px);transform:scale(.65)}
+.is-opening .chest-floor{animation:floorIn .5s .2s forwards}
+@keyframes floorIn{to{transform:scale(1)}}
+.chest-shadow{position:absolute;bottom:26px;width:165px;height:12px;background:#ffce59aa;filter:blur(20px);opacity:0}
+.is-revealed .chest-shadow{animation:shadowGlow .8s .1s forwards}
+@keyframes shadowGlow{to{opacity:1;transform:scaleX(1.4)}}
+.reward-spark{position:absolute;z-index:3;color:#fff0a1;font-size:32px;opacity:0;text-shadow:0 0 18px #ffe56a}
+.is-opening .reward-spark,.is-revealed .reward-spark{animation:sparkFly 1.5s ease-out both}
+.spark-a{left:12%;top:27%;--dx:-24px;--dy:-75px}.spark-b{right:13%;top:24%;--dx:25px;--dy:-88px;animation-delay:.12s!important}.spark-c{left:20%;bottom:24%;--dx:-36px;--dy:45px;animation-delay:.22s!important}.spark-d{right:17%;bottom:28%;--dx:38px;--dy:38px;animation-delay:.3s!important}.spark-e{left:49%;top:14%;--dx:0px;--dy:-55px;animation-delay:.18s!important}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(100deg)}}
+.reward-reveal{width:min(100%,330px);margin-top:-8px;opacity:0;transform:translateY(28px) scale(.85);pointer-events:none}
+.is-revealed .reward-reveal{animation:revealIn .55s .55s cubic-bezier(.15,1.3,.3,1) forwards;pointer-events:auto}
+@keyframes revealIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.reward-ribbon{display:inline-block;padding:7px 18px;background:#ffe27a;color:#38214d;font-size:12px;font-weight:1000;letter-spacing:1.7px;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);box-shadow:0 0 30px #ffe27a77}
+.reward-xp{margin-top:10px;font-size:clamp(44px,13vw,66px);line-height:1.08;font-weight:1000;color:#fff2a4;letter-spacing:-2px;text-shadow:0 3px 0 #a54e2a,0 0 26px #ffb52d;transform:scale(.5)}
+.is-revealed .reward-xp{animation:xpBurst .55s .8s cubic-bezier(.15,1.6,.3,1) forwards}
+@keyframes xpBurst{to{transform:scale(1)}}
+.reward-reveal p{margin:7px 0 17px;color:#e2d9f4;font-size:13px}
+.reward-reveal button{width:100%;padding:15px 12px;background:linear-gradient(180deg,#ffe994,#f4a92f);color:#3a2347;border:2px solid #fff0a0;border-radius:9px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 0 #91491f,0 0 28px #ffc34c66}
+.reward-reveal button span{font-size:17px;margin-left:8px}
+@media(max-height:650px){.reward-scene{min-height:0}.chest-stage{height:240px}.reward-chest{width:220px}.reward-caption{margin-top:38px}.reward-reveal{margin-top:-18px}}
+@media(prefers-reduced-motion:reduce){.reward-overlay *, .reward-overlay *:before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8 13 31 20 17 27 31 35 8 27 12 20 23 13 12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="bevel"/><path d="M5 8 13 12 20 7 27 12 35 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div><b>WINGMAN UNDERGROUND</b><small class="muted">OFF-GRID CREW · SEASON 01</small></div></div><button id="logout" class="alt hidden">Sair</button></header>
 <section id="auth" class="panel auth"><small>ACCESS TERMINAL</small><h1 id="authTitle">Entre no sistema</h1><p class="muted">Missões, ranks e conquistas.</p><div id="signupFields" class="hidden"><label>Nome de exibição</label><input id="displayName"><label>Nome de usuário</label><input id="username" placeholder="usuario_01"></div><label>E-mail ou usuário</label><input id="identifier" autocomplete="username"><label>Senha</label><input id="password" type="password" autocomplete="current-password"><button id="authSubmit" style="width:100%">Entrar</button><button id="authSwitch" class="alt" style="width:100%;margin-top:8px">Criar conta</button><p id="authMsg" class="muted"></p></section>
 <main id="app" class="hidden">
-<section id="home" class="section active"><div class="hero"><div class="hero-stamp">BLACK MARKET<br>ACCESS / 001</div><svg class="hero-doodle" viewBox="0 0 180 150" aria-hidden="true"><path class="doodle-line d1" d="M25 95Q10 35 65 24T132 42Q165 66 139 105T74 127Q36 126 25 95Z"/><path class="doodle-line d2" d="M48 73l14-17 9 16 19-7-9 19 14 12-22 1-7 20-8-20-20-1 15-13z"/><path class="doodle-line d3" d="M119 23l4 15 15 4-15 5-4 16-5-16-15-5 15-4z"/><path class="doodle-line d4" d="M22 20q18-15 32 0m82 105q17 10 27-7"/></svg><small class="hero-kicker">UNDERGROUND NETWORK / 01</small><div class="row hero-player" style="margin:12px 0"><div id="heroPfp" class="pfp">🧑‍🚀</div><div style="flex:1"><h2 id="heroName" style="margin:0">Player</h2><div id="heroTitle" class="muted">Sem título equipado</div><p style="margin:8px 0"><span id="heroRank" class="rank">RANK E</span> <small id="heroLevel">Nível 1</small></p></div></div><div class="between hero-xp-label"><small>EXPERIÊNCIA</small><small id="xpText">0 XP</small></div><div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="hero-bottomline"><span>NO RULES. JUST CREW.</span><span>WG-001</span></div></div><div class="stats"><div class="stat"><strong id="statXp">0</strong><small>XP TOTAL</small></div><div class="stat"><strong id="statMissions">0</strong><small>MISSÕES</small></div><div class="stat"><strong id="statTitles">0</strong><small>TÍTULOS</small></div><div class="stat"><strong id="statRank">E</strong><small>RANK</small></div></div><div class="head"><h2>Missões disponíveis</h2><button class="alt" data-go="missions">Ver todas</button></div><div id="homeMissions"></div><div class="head"><h2>Seu progresso</h2></div><div id="progressText" class="card muted"></div></section>
+<section id="home" class="section active"><div class="hero"><div class="hero-stamp">BLACK MARKET<br>ACCESS / 001</div><small class="hero-kicker">UNDERGROUND NETWORK / 01</small><div class="row hero-player" style="margin:12px 0"><div id="heroPfp" class="pfp">🧑‍🚀</div><div style="flex:1"><h2 id="heroName" style="margin:0">Player</h2><div id="heroTitle" class="muted">Sem título equipado</div><p style="margin:8px 0"><span id="heroRank" class="rank">RANK E</span> <small id="heroLevel">Nível 1</small></p></div></div><div class="between hero-xp-label"><small>EXPERIÊNCIA</small><small id="xpText">0 XP</small></div><div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="hero-bottomline"><span>NO RULES. JUST CREW.</span><span>WG-001</span></div></div><div class="stats"><div class="stat"><strong id="statXp">0</strong><small>XP TOTAL</small></div><div class="stat"><strong id="statMissions">0</strong><small>MISSÕES</small></div><div class="stat"><strong id="statTitles">0</strong><small>TÍTULOS</small></div><div class="stat"><strong id="statRank">E</strong><small>RANK</small></div></div><div class="head"><h2>Missões disponíveis</h2><button class="alt" data-go="missions">Ver todas</button></div><div id="homeMissions"></div><div class="head"><h2>Seu progresso</h2></div><div id="progressText" class="card muted"></div></section>
 <section id="missions" class="section"><div class="head"><h2>⚡ Central de atividades</h2><span class="pill global">MISSÕES + PEDIDOS</span></div><p class="muted">Missões com XP e pedidos de ajuda da equipe no mesmo quadro.</p><div id="missionList"></div><div class="head"><h2>＋ Novo pedido para a equipe</h2><button id="newRequest" class="alt">Criar pedido</button></div><div id="requestForm" class="panel hidden"><label>Título</label><input id="rTitle" placeholder="O que precisa ser feito?"><label>Detalhes</label><textarea id="rDetails" placeholder="Explique o contexto e como ajudar."></textarea><label>Prioridade</label><select id="rPriority"><option value="baixa">Baixa</option><option value="media">Média</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select><button id="publishRequest">Publicar no quadro</button></div><div id="requestList"></div><div class="head"><h2>Meus envios</h2></div><div id="mySubmissions"></div></section>
 <section id="ranking" class="section"><h2>♜ Ranking de jogadores</h2><p class="muted">Classificação por XP acumulado.</p><div class="panel" id="leaderboard"></div></section>
 <section id="titles" class="section"><h2>✧ Títulos e conquistas</h2><p class="muted">Desbloqueie títulos por objetivos ou receba títulos especiais do ADM.</p><div id="titleList"></div></section>
@@ -256,7 +276,44 @@ button:active{transform:translateY(2px) scale(.98);filter:brightness(1.15)}
 <div class="panel"><h3>🎖 Conceder título especial</h3><label>Jogador</label><select id="grantUser"></select><label>Título</label><select id="grantTitle"></select><button id="grantBtn">Conceder</button></div><div class="panel"><h3>🎁 Presentear jogador</h3><p class="desc">Conceda XP, molduras especiais ou os dois. Cada presente fica registrado.</p><label>Jogador</label><select id="giftUser"></select><div class="fieldrow"><div><label>XP para enviar</label><input id="giftXp" type="number" min="0" max="10000" value="0"></div><div><label>Moldura exclusiva</label><select id="giftFrame"><option value="">Nenhuma</option><option value="bronze">Bronze</option><option value="silver">Prata</option><option value="gold">Ouro</option><option value="mythic">Mítica</option></select></div></div><button id="giftBtn">Enviar presente</button></div><div class="panel"><h3>Validação de missões</h3><div id="pendingList"></div></div><div class="panel"><h3>Missões publicadas</h3><div id="adminMissions"></div></div><div class="panel"><h3>Jogadores</h3><div id="adminPlayers"></div></div></section>
 <section id="social" class="section"><h2>✦ Rede privada</h2><p class="muted">Só conexões aceitas e convites. Guildas não aparecem em buscas públicas.</p><div class="panel"><h3>＋ Adicionar amigo</h3><label>Nome de usuário exato</label><input id="friendUsername" placeholder="usuario_01"><button id="sendFriend">Enviar solicitação</button></div><div class="panel"><h3>Solicitações de amizade</h3><div id="friendIncoming"></div></div><div class="panel"><h3>Seus amigos</h3><div id="friendList"></div></div><div class="panel"><h3>Convites de guilda</h3><div id="guildIncoming"></div></div><div class="panel"><h3>＋ Criar guilda secreta</h3><label>Nome da guilda</label><input id="guildName" maxlength="32" placeholder="Sentinelas"><label>Emblema</label><select id="guildEmblem"><option>🛡️</option><option>🐺</option><option>🐉</option><option>🌙</option><option>⚡</option><option>🦊</option></select><label>Descrição</label><textarea id="guildDescription" maxlength="300" placeholder="Grupo fechado de ajuda e missões."></textarea><button id="createGuild">Criar guilda privada</button></div><div class="panel"><h3>Suas guildas</h3><div id="guildList"></div></div><div class="panel"><h3>Pedidos de ajuda entre amigos</h3><label>Amigo</label><select id="helpFriend"></select><label>Como podemos ajudar?</label><textarea id="helpMessage" maxlength="500" placeholder="Explique o que precisa."></textarea><button id="sendHelp">Enviar pedido privado</button><div id="helpList" style="margin-top:12px"></div></div></section>
 </main></div>
-<div id="rewardOverlay" class="reward-overlay hidden" role="dialog" aria-modal="true" aria-label="Recompensa recebida"><div class="reward-card"><button class="reward-close" id="rewardClose" aria-label="Fechar">×</button><svg class="reward-burst" viewBox="0 0 180 150" aria-hidden="true"><path d="M90 5 103 48 145 24 124 65 174 78 126 92 151 133 105 111 90 148 75 111 29 133 54 92 6 78 56 65 35 24 77 48Z"/><circle cx="90" cy="78" r="32"/></svg><small class="reward-kicker">CONTRACT CLEARED</small><h2>MISSÃO CONCLUÍDA</h2><strong id="rewardAmount">+0 XP</strong><p>Recompensa adicionada ao seu perfil.</p><button id="rewardOk">Continuar</button></div></div>
+<div id="rewardOverlay" class="reward-overlay hidden" role="dialog" aria-modal="true" aria-label="Baú de recompensa">
+<div class="reward-backdrop"></div><div class="reward-rays"></div>
+<div class="reward-spark spark-a">✦</div><div class="reward-spark spark-b">✧</div><div class="reward-spark spark-c">✦</div><div class="reward-spark spark-d">✧</div><div class="reward-spark spark-e">✦</div>
+<div class="reward-scene">
+<button class="reward-close" id="rewardClose" aria-label="Fechar">×</button>
+<div class="reward-caption">WINGMAN DROP <span>✦</span> RECOMPENSA DESBLOQUEADA</div>
+<div class="chest-stage">
+<div class="chest-aura"></div><div class="chest-floor"></div>
+<svg class="reward-chest" viewBox="0 0 260 220" role="img" aria-label="Baú dourado se abrindo">
+<defs>
+<linearGradient id="chestWood" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ffcf58"/><stop offset=".45" stop-color="#c87926"/><stop offset="1" stop-color="#713a28"/></linearGradient>
+<linearGradient id="chestGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a1"/><stop offset=".45" stop-color="#f4ad36"/><stop offset="1" stop-color="#a64c20"/></linearGradient>
+<linearGradient id="chestInside" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6a6"/><stop offset="1" stop-color="#ff9c25"/></linearGradient>
+<filter id="chestGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g class="chest-light" filter="url(#chestGlow)"><path d="M130 20 108 102h44z" fill="#fff4a5" opacity=".9"/><path d="M130 24 68 112h124z" fill="#ffd34e" opacity=".4"/></g>
+<g class="chest-lid">
+<path d="M48 91V68Q48 25 91 25h78q43 0 43 43v23Z" fill="url(#chestWood)" stroke="#542c27" stroke-width="7" stroke-linejoin="round"/>
+<path d="M62 83V69q0-27 29-27h78q29 0 29 27v14" fill="none" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/>
+<path d="M111 29v58m38-58v58" stroke="#8d4928" stroke-width="7"/>
+<path d="M47 85h166v18H47z" fill="url(#chestGold)" stroke="#542c27" stroke-width="6"/>
+<path d="M64 88h132" stroke="#fff0a0" stroke-width="4"/>
+</g>
+<g class="chest-base">
+<path d="M42 94h176v82q0 13-14 13H56q-14 0-14-13Z" fill="url(#chestWood)" stroke="#542c27" stroke-width="7"/>
+<path d="M57 111h146v59H57z" fill="none" stroke="#8d4928" stroke-width="7"/>
+<path d="M75 100v85m110-85v85" stroke="url(#chestGold)" stroke-width="13"/>
+<path d="M42 102h176v15H42z" fill="url(#chestGold)" stroke="#542c27" stroke-width="6"/>
+<path d="M42 164h176v17H42z" fill="url(#chestGold)" stroke="#542c27" stroke-width="6"/>
+<path d="M112 98h36v51q-18 15-36 0z" fill="url(#chestGold)" stroke="#542c27" stroke-width="6"/>
+<path d="M120 113h20v21h-20z" fill="#fff0a0" stroke="#713a28" stroke-width="4"/>
+<circle cx="130" cy="123" r="4" fill="#713a28"/>
+</g>
+<g class="chest-stars" fill="#fff5a6"><path d="m32 55 5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="m218 38 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="27" cy="135" r="4"/><circle cx="232" cy="126" r="4"/></g>
+</svg>
+<div class="chest-shadow"></div></div>
+<div class="reward-reveal"><div class="reward-ribbon">MISSÃO CONCLUÍDA</div><div class="reward-xp" id="rewardAmount">+0 XP</div><p>Seu esforço virou recompensa.</p><button id="rewardOk">COLETAR RECOMPENSA <span>↗</span></button></div>
+</div></div>
 <nav id="nav" class="nav hidden"><div class="navin"><button class="active" data-tab="home"><b>⌂</b>Início</button><button data-tab="missions"><b>⚔</b>Missões</button><button data-tab="ranking"><b>♜</b>Ranking</button><button data-tab="titles"><b>✧</b>Títulos</button><button data-tab="profile"><b>◉</b>Perfil</button><button data-tab="social"><b>✦</b>Rede</button><button id="adminNav" class="hidden" data-tab="admin"><b>⚙</b>ADM</button></div></nav><div id="toast" class="toast hidden"></div>
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
@@ -332,8 +389,9 @@ $('saveProfile').onclick=async()=>{try{let url=$('avatarUrl').value||null;let fi
 $('equipBtn').onclick=async()=>{try{if(!$('equipTitle').value)throw Error('Escolha um título.');let r=await sb.rpc('wingman_equip_title',{p_title_id:$('equipTitle').value});if(r.error)throw r.error;await reload();toast('Título equipado.')}catch(e){toast(e.message)}};
 $('newRequest').onclick=()=>$('requestForm').classList.toggle('hidden');
 $('publishRequest').onclick=async()=>{try{let r=await sb.from('wingman_assist_requests').insert({request_title:$('rTitle').value.trim(),request_details:$('rDetails').value.trim(),priority:$('rPriority').value,created_by:user.id,wingman_name:profile.display_name||profile.username});if(r.error)throw r.error;$('requestForm').classList.add('hidden');await reload();toast('Pedido publicado.')}catch(e){toast(e.message)}};
-function showReward(xp){$('rewardAmount').textContent='+'+Number(xp).toLocaleString('pt-BR')+' XP';$('rewardOverlay').classList.remove('hidden');document.body.classList.add('reward-open')}
-function closeReward(){$('rewardOverlay').classList.add('hidden');document.body.classList.remove('reward-open')}
+let rewardTimer;
+function showReward(xp){clearTimeout(rewardTimer);$('rewardAmount').textContent='+'+Number(xp).toLocaleString('pt-BR')+' XP';let o=$('rewardOverlay');o.classList.remove('hidden','is-opening','is-revealed');void o.offsetWidth;o.classList.add('is-opening');document.body.classList.add('reward-open');rewardTimer=setTimeout(()=>{o.classList.add('is-revealed')},1150)}
+function closeReward(){clearTimeout(rewardTimer);let o=$('rewardOverlay');o.classList.add('hidden');o.classList.remove('is-opening','is-revealed');document.body.classList.remove('reward-open')}
 $('rewardClose').onclick=closeReward;$('rewardOk').onclick=closeReward;$('rewardOverlay').onclick=e=>{if(e.target===$('rewardOverlay'))closeReward()};
 async function reload(){let before=Number(profile?.total_xp||0);await getProfile();let gained=Number(profile.total_xp||0)-before;await loadAll();renderProfile();renderHome();renderMissions();renderTitles();renderRequests();renderRanking();if(profile.role==='admin')renderAdmin();if(gained>0)showReward(gained)}
 let{data:{session}}=await sb.auth.getSession();if(session){user=session.user;try{await getProfile();await boot()}catch(e){$('authMsg').textContent='Erro ao carregar perfil: '+e.message}}
