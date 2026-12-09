@@ -1,8 +1,9 @@
 {
-  "name": "Wingman Assist",
+  "name": "Wingman System",
   "short_name": "Wingman",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827"
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "Missões, ranks, títulos e conquistas."
 }
